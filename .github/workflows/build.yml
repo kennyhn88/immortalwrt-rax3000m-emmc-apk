@@ -82,7 +82,7 @@ jobs:
           grep -E \
             'CONFIG_TARGET_mediatek_filogic_DEVICE_cmcc_rax3000m-emmc=y|CONFIG_PACKAGE_(apk.*|luci-app-openclash)=[my]|CONFIG_KERNEL_DEBUG_INFO_BTF=y' \
             .config
-          test "$(grep -c '^CONFIG_PACKAGE_luci-app-openclash=m$' .config)" -eq 1
+          test "$(grep -c '^CONFIG_PACKAGE_luci-app-openclash=y$' .config)" -eq 1
           test "$(grep -c '^CONFIG_KERNEL_DEBUG_INFO_BTF=y$' .config)" -eq 1
 
       - name: Download prebuilt UA3F APK
