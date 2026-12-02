@@ -78,6 +78,9 @@ jobs:
         run: |
           ./scripts/feeds update -a
           ./scripts/feeds install -a
+          # Rust's prebuilt CI LLVM download 404s; build LLVM from source instead.
+sed -i 's/--set=llvm.download-ci-llvm=true/--set=llvm.download-ci-llvm=false/' feeds/packages/lang/rust/Makefile
+grep -q 'download-ci-llvm=false' feeds/packages/lang/rust/Makefile
           make defconfig
           grep -E \
             'CONFIG_TARGET_mediatek_filogic_DEVICE_cmcc_rax3000m-emmc=y|CONFIG_PACKAGE_(apk.*|luci-app-openclash)=[my]|CONFIG_KERNEL_DEBUG_INFO_BTF=y' \
