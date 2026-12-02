@@ -18,9 +18,7 @@ The image prepares and verifies:
 - OpenClash's Firewall4/nftables runtime dependencies
 - BTF/eBPF, cgroup, TC, NFQUEUE, TUN and inet-diag support required by honk
 
-UA3F and OpenClash are not preinstalled. Their APK files are included in the
-workflow artifact and can be installed after flashing with `apk add`. This
-keeps the firmware build from compiling large Go and Ruby dependency trees.
+OpenClash and Docker are preinstalled in the image. UA3F is not preinstalled; its prebuilt APK file is included in the workflow artifact and can be installed after flashing with `apk add`.
 Honk does not currently ship an OpenWrt package definition in its upstream
 repository, so this image prepares and verifies its kernel prerequisites
 without packaging an unverified service wrapper.
